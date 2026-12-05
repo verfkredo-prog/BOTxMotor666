@@ -100,8 +100,18 @@ h2{font-family:var(--serif);font-weight:600;font-size:34px;line-height:1.1;margi
     font-size: 17px;
     line-height: 1.6;
     color: var(--text);
-    text-align: justify;
-}</style>
+        text-align: justify;
+}
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+</style>
 <meta name="description" content="Мотор мысли: короткие философские мысли и ролики о смысле, свободе и времени. Канал BOTxMotor666 в TikTok.">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
@@ -324,14 +334,25 @@ h2{font-family:var(--serif);font-weight:600;font-size:34px;line-height:1.1;margi
   renderQ();
 })();
 </script>
-<div class="post-box">
+<div class="post-box reveal">
     <h3>Тепло среди холода</h3>
     <p>Декабрь сковывает мир холодом, но у каждого из нас есть свой внутренний камин. Даже в самые морозные дни нам, простым людям, не стоит забывать греться теплыми воспоминаниями и искренними мыслями. Ведь они — наше главное топливо и самый надежный источник тепла.</p>
 </div>
-
-<div class="post-box">
+<div class="post-box reveal">
     <h3>Замечая главное</h3>
     <p>Мы так часто гоняемся за яркими вспышками и громкими словами, что перестаем видеть тихое тепло рядом. Настоящая ценность — не в тех, кто кричит о своей любви на весь мир, а в тех, кто молча держит тебя за руку, когда земля уходит из-под ног. Не позволяйте суете заслонить тех, кто рядом. Иногда самое важное чудо — это просто чужое, но родное плечо.</p>
 </div>
+  <script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('active');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(reveal => observer.observe(reveal));
+  </script>
 </body> 
 </html>
