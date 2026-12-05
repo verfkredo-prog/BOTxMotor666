@@ -119,7 +119,36 @@ h2{font-family:var(--serif);font-weight:600;font-size:34px;line-height:1.1;margi
 .special-post p {
     line-height: 1.8; /* Делаем текст более воздушным */
     margin-bottom: 16px;
-}</style>
+/* --- АДАПТАЦИЯ ДЛЯ ПК --- */
+@media (min-width: 768px) {
+    main {
+        max-width: 800px; /* Делаем основную колонку чуть шире для мониторов */
+        padding-top: 60px;
+    }
+    .post-box {
+        padding: 40px; /* Добавляем больше воздуха внутри рамок */
+        transition: box-shadow 0.3s ease;
+    }
+    .post-box h3 {
+        font-size: 32px; /* Чуть увеличиваем заголовки */
+    }
+    .post-box p {
+        font-size: 18px; /* Текст на ПК читается лучше чуть крупнее */
+        line-height: 1.7;
+    }
+    .special-post p {
+        font-size: 19px; 
+        line-height: 1.9; /* Для драматичного текста оставляем большие отступы */
+    }
+    
+    /* Красивое свечение рамки при наведении мышки на ПК */
+    .post-box:hover {
+        box-shadow: 0 0 25px rgba(201,162,74,0.25);
+    }
+    .special-post:hover {
+        box-shadow: 0 0 25px rgba(138,28,28,0.25);
+    }
+}}</style>
 <meta name="description" content="Мотор мысли: короткие философские мысли и ролики о смысле, свободе и времени. Канал BOTxMotor666 в TikTok.">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
