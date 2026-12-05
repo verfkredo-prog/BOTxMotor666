@@ -371,30 +371,60 @@ h2{font-family:var(--serif);font-weight:600;font-size:34px;line-height:1.1;margi
   renderQ();
 })();
 </script>
-<div class="post-box reveal">
+<style>
+/* исправления: подключаются после основного CSS и перекрывают сломанный кусок */
+.posts{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:0 22px 40px}
+.post-box{transition:opacity .8s ease-out,transform .8s ease-out,box-shadow .3s ease}
+.post-box p{text-align:left;hyphens:auto;-webkit-hyphens:auto}
+.special-post p:last-child{margin-bottom:0}
+@media (min-width:768px){
+  .posts{max-width:800px}
+  .post-box{padding:40px}
+  .post-box h3{font-size:32px}
+  .post-box p{font-size:18px;line-height:1.7;text-align:justify}
+  .special-post p{font-size:19px;line-height:1.9}
+  .post-box:hover{box-shadow:0 0 25px rgba(201,162,74,.25)}
+  .special-post:hover{box-shadow:0 0 25px rgba(138,28,28,.25)}
+}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+}
+</style>
+
+<div class="posts">
+  <h2>Мысли вслух</h2>
+
+  <div class="post-box reveal">
     <h3>Тепло среди холода</h3>
     <p>Декабрь сковывает мир холодом, но у каждого из нас есть свой внутренний камин. Даже в самые морозные дни нам, простым людям, не стоит забывать греться теплыми воспоминаниями и искренними мыслями. Ведь они — наше главное топливо и самый надежный источник тепла.</p>
-</div>
-<div class="post-box reveal">
+  </div>
+
+  <div class="post-box reveal">
     <h3>Замечая главное</h3>
     <p>Мы так часто гоняемся за яркими вспышками и громкими словами, что перестаем видеть тихое тепло рядом. Настоящая ценность — не в тех, кто кричит о своей любви на весь мир, а в тех, кто молча держит тебя за руку, когда земля уходит из-под ног. Не позволяйте суете заслонить тех, кто рядом. Иногда самое важное чудо — это просто чужое, но родное плечо.</p>
-</div>
+  </div>
+
   <div class="post-box special-post reveal">
     <h3>Судья без права на помилование</h3>
     <p>Я ненавижу себя. За то, что умею любить так глубоко, что это разрывает изнутри. За то, что могу чувствовать чужую боль острее собственной. Ненавижу за честность, которая часто бьет не туда. И за молчание, которое стало моей тюрьмой. Я словно заперт в стеклянном кубе: вижу всех, но не подпускаю никого. Ибо слишком хорошо знаю цену предательства — не понаслышке.</p>
     <p>Но страшнее всего — осознание того, что я сам однажды предал. Так же, как предали меня. Меня простили. А я — нет. И этот внутренний суд, суд без права на помилование, идет каждый день. Мы сами себе самые жестокие судьи, и приговор, который мы выносим, невозможно обжаловать. Мы носим это клеймо в себе, пока однажды не поймем: прощение других — это не слабость. Но простить себя — это самый тяжелый труд, на который способен человек.</p>
   </div>
+</div>
+
 <script>
-  const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('active');
-        observer.unobserve(entry.target);
-      }
+(function(){
+  var items = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    items.forEach(function(el){ el.classList.add('active'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add('active'); io.unobserve(e.target); }
     });
   }, { threshold: 0.1 });
-  reveals.forEach(reveal => observer.observe(reveal));
+  items.forEach(function(el){ io.observe(el); });
+})();
 </script>
-</body> 
+</body>
 </html>
