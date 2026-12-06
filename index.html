@@ -388,6 +388,43 @@ h2{font-family:var(--serif);font-weight:600;font-size:34px;line-height:1.1;margi
 }
 @media (prefers-reduced-motion:reduce){
   .reveal{opacity:1;transform:none;transition:none}
+}/* --- Кнопка "Наверх" --- */
+.back-to-top {
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    background: rgba(18, 18, 20, 0.85);
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 100;
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+}
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+}
+.back-to-top svg {
+    width: 24px;
+    height: 24px;
+    fill: var(--gold-hi);
+    transition: fill 0.3s ease;
+}
+.back-to-top:hover {
+    background: var(--gold);
+    box-shadow: 0 0 15px rgba(201, 162, 74, 0.4);
+}
+.back-to-top:hover svg {
+    fill: var(--on-gold);
 }
 </style>
 
@@ -425,6 +462,33 @@ h2{font-family:var(--serif);font-weight:600;font-size:34px;line-height:1.1;margi
   }, { threshold: 0.1 });
   items.forEach(function(el){ io.observe(el); });
 })();
+</script>
+<!-- Кнопка Наверх -->
+<button class="back-to-top" id="backToTop" aria-label="Вернуться наверх">
+    <svg viewBox="0 0 24 24">
+        <path d="M12 4l-8 8h6v8h4v-8h6z"/>
+    </svg>
+</button>
+
+<script>
+  // Скрипт для кнопки Наверх
+  const backToTopBtn = document.getElementById('backToTop');
+  
+  window.addEventListener('scroll', () => {
+    // Если прокрутили больше 300 пикселей, показываем кнопку
+    if (window.scrollY > 300) {
+      backToTopBtn.classList.add('show');
+    } else {
+      backToTopBtn.classList.remove('show');
+    }
+  });
+
+  backToTopBtn.addEventListener('click', () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth' // Плавная прокрутка
+    });
+  });
 </script>
 </body>
 </html>
