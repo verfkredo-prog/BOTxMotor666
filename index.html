@@ -540,28 +540,41 @@ h2{font-family:var(--serif);font-weight:600;font-size:34px;line-height:1.1;margi
   });
 </script>
 <script>
-  // Скрипт для индикатора прочтения
-  window.addEventListener('scroll', () => {
-    const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    const scrolled = (winScroll / height) * 100;
-    document.getElementById("progressBar").style.width = scrolled + "%";
-  });
-</script>
-<script>
-  // Скрипт для автоматического добавления кнопок "Поделиться"
+  <script>
   document.addEventListener('DOMContentLoaded', () => {
     const posts = document.querySelectorAll('.post-box');
     
     posts.forEach(post => {
       const btn = document.createElement('button');
-      btn.className = 'share-btn';
-      btn.innerHTML = `
-        <svg viewBox="0 0 24 24">
-          <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/>
-        </svg> Поделиться
+      
+      // Вписываем все стили прямо в код кнопки
+      btn.style.cssText = `
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        margin-top: 20px;
+        padding: 6px 12px;
+        background: rgba(27, 28, 31, 0.6);
+        border: 1px solid rgba(201, 162, 74, 0.4);
+        border-radius: 4px;
+        color: var(--gold-hi);
+        font-family: var(--sans);
+        font-size: 13px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        outline: none;
       `;
       
+      // Вписываем точные размеры для иконки
+      btn.innerHTML = `
+        <svg width="14" height="14" viewBox="0 0 24 24" style="fill: var(--gold); display: block;">
+          <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/>
+        </svg> 
+        <span>Поделиться</span>
+      `;
+      
+      // Логика клика
       btn.addEventListener('click', async () => {
         const title = post.querySelector('h3') ? post.querySelector('h3').textContent : 'Мотор мысли';
         const url = window.location.href;
@@ -570,14 +583,14 @@ h2{font-family:var(--serif);font-weight:600;font-size:34px;line-height:1.1;margi
           try {
             await navigator.share({ title: title, url: url });
           } catch (err) {
-            console.log('Пользователь отменил действие', err);
+            console.log('Отменено', err);
           }
         } else {
           try {
             await navigator.clipboard.writeText(url);
-            alert('Ссылка на сайт скопирована!');
+            alert('Ссылка скопирована!');
           } catch (err) {
-            alert('Не удалось скопировать ссылку.');
+            alert('Не удалось скопировать.');
           }
         }
       });
@@ -585,6 +598,6 @@ h2{font-family:var(--serif);font-weight:600;font-size:34px;line-height:1.1;margi
       post.appendChild(btn);
     });
   });
-</script>
-</body>
-</html>
+</</script>
+</</body>
+</</html>
